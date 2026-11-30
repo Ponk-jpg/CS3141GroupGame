@@ -15,7 +15,11 @@ public class CardHoverAudio : MonoBehaviour
 
     public void CardIsHoveredOver( )
     {
-        if (hoverAudio == null) Debug.Log( "Attempted to play sound without attached source!" );
+        if (hoverAudio == null)
+        {
+            Debug.Log("Attempted to play sound without attached source!");
+            return;
+        }
         hoverAudio.Play( );
     }
 

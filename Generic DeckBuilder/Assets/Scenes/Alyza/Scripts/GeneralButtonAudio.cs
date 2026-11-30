@@ -6,50 +6,42 @@ public class GeneralButtonAudio : MonoBehaviour
 {
     // Fields
     public AudioSource audioSource;
-    public AudioClip buttonPress;
 
-    public Button drawPile;
-    public Button discardPile;
-    public Button exhaustPile;
-    public Button fullDeck;
-    public Button endTurn;
+    public Button button1;
+    public Button button2;
+    public Button button3;
+    public Button button4;
+    public Button button5;
 
 
 
     // Methods
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnEnable()
     {
         audioSource = GetComponent<AudioSource>( );
 
-        drawPile.onClick.AddListener(ButtonClicked);
-        discardPile.onClick.AddListener(ButtonClicked);
-        exhaustPile.onClick.AddListener(ButtonClicked);
-        fullDeck.onClick.AddListener(ButtonClicked);
-        endTurn.onClick.AddListener(ButtonClicked);
+        if (button1 != null) button1.onClick.AddListener(ButtonClicked);
+        if (button2 != null)  button2.onClick.AddListener(ButtonClicked);
+        if (button3 != null)  button3.onClick.AddListener(ButtonClicked);
+        if (button4 != null)  button4.onClick.AddListener(ButtonClicked);
+        if (button5 != null)  button5.onClick.AddListener(ButtonClicked);
 
         
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
         
     }
 
     private void OnDisable( )
     {
-        drawPile.onClick.RemoveListener( ButtonClicked );
-        discardPile.onClick.RemoveListener( ButtonClicked );
-        exhaustPile.onClick.RemoveListener( ButtonClicked );
-        fullDeck.onClick.RemoveListener( ButtonClicked );
-        endTurn.onClick.RemoveListener( ButtonClicked );
+        if (button1 != null) button1.onClick.RemoveListener(ButtonClicked);
+        if (button2 != null) button2.onClick.RemoveListener(ButtonClicked);
+        if (button3 != null) button3.onClick.RemoveListener(ButtonClicked);
+        if (button4 != null) button4.onClick.RemoveListener(ButtonClicked);
+        if (button5 != null) button5.onClick.RemoveListener(ButtonClicked);
     }
 
     private void ButtonClicked( )
     {
-        audioSource.clip = buttonPress;
         audioSource.Play( );
     }
 }

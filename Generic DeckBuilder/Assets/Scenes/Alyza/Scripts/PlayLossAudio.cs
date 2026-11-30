@@ -3,12 +3,11 @@ using UnityEngine;
 public class PlayLossAudio : MonoBehaviour
 {
     private PlayerStats playerStatsComponent; // PlayerStats script reference for current gameobject
-    private AudioSource audioSource;          // The audio source on the game object
+    public AudioSource audioSource;          // The audio source on the game object
 
     // Gets component references and adds necessary listener
     void Start( )
     {
-        audioSource = GetComponent<AudioSource>();
         playerStatsComponent = GetComponent<PlayerStats>();
         playerStatsComponent.OnDeath += CombatIsLost;
     }

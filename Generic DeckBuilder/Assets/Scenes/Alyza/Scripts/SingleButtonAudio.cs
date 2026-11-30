@@ -9,14 +9,9 @@ public class SingleButtonAudio : MonoBehaviour
     public Button button;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start( )
+    void OnEnable( )
     {
         button.onClick.AddListener( ButtonClicked );
-    }
-
-    private void Update( )
-    {
-        
     }
 
     private void OnDisable()
