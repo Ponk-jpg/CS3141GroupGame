@@ -7,6 +7,13 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// <c>BuffDebuffAudio</c> is used to play a debuff or buff sound effect when
+/// a status effect is applied to an enemy.
+/// </summary>
+/// <remarks>
+/// This monobehavior must be placed on the EnemySpawnManager.
+/// </remarks>
 public class BuffDebuffAudio : MonoBehaviour
 {
     public AudioSource audioSource;
@@ -16,6 +23,9 @@ public class BuffDebuffAudio : MonoBehaviour
     private List<Dictionary<StatusType, int>> prevEnemyStatusesNums = new List<Dictionary<StatusType, int>>();
     private List<Dictionary<StatusType, int>> newEnemyStatusesNums = new List<Dictionary<StatusType, int>>();
 
+    /// <summary>
+    /// Initializes the list of enemy StatusControllers and adds necessary listeners.
+    /// </summary>
     void OnEnable( )
     {
         // Gets all StatusControllers from the spawn enemies and puts them in a list
@@ -27,6 +37,9 @@ public class BuffDebuffAudio : MonoBehaviour
         CombatEnemy.OnEnemyDefeated += RemoveDeadEnemy;
     }
 
+    /// <summary>
+    /// Cleans up listeners when EnemySpawnManager is disabled.
+    /// </summary>
     void OnDisable( )
     {
         // Removes listeners
@@ -34,6 +47,10 @@ public class BuffDebuffAudio : MonoBehaviour
         CombatEnemy.OnEnemyDefeated -= RemoveDeadEnemy;
     }
 
+    /// <summary>
+    /// Compares previous enemy status effects to current. If a stack has increased or a new status effect has been applied,
+    /// a debuff or buff SFX will play. The specific sound played depends on the status effect type.
+    /// </summary>
     private void CheckStatuses()
     {
         prevEnemyStatusesNums.Clear(); // Clears old info
@@ -140,6 +157,11 @@ public class BuffDebuffAudio : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Removes an enemy from the lists when it dies. Specifically, reinitializes the lists
+    /// without the enemy that has died.
+    /// </summary>
+    /// <param name="e">The enemy to remove</param>
     private void RemoveDeadEnemy(CombatEnemy e)
     {
         StatusController[] enemyList = GetComponentsInChildren<StatusController>();
@@ -163,6 +185,10 @@ public class BuffDebuffAudio : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Plays an audioclip based on the parameterized StatusType.
+    /// </summary>
+    /// <param name="type">The type of status effect to play an SFX for</param>
     private void PlayAccordingSound( StatusType type )
     {
         if (type == StatusType.Dexterity || type == StatusType.Strength) // Positive effects / buffs

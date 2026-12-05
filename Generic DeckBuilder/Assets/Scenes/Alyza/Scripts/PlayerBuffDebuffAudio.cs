@@ -2,6 +2,13 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
+/// <summary>
+/// <c>PlayerBuffDebuffAudio</c> is used to play a debuff or buff sound effect when
+/// a status effect is applied to the player.
+/// </summary>
+/// <remarks>
+/// This monobehavior must be placed on the player character game object.
+/// </remarks>
 public class PlayerBuffDebuffAudio : MonoBehaviour
 {
     public AudioSource audioSource; // Plays the buff and debuff audio clips
@@ -11,17 +18,28 @@ public class PlayerBuffDebuffAudio : MonoBehaviour
     private Dictionary<StatusType, int> prevPlayerStatuses = new Dictionary<StatusType, int>();
     private Dictionary<StatusType, int> newPlayerStatuses = new Dictionary<StatusType, int>();
 
+    /// <summary>
+    /// Gets the player's StatusController and adds listener for when the player's status
+    /// effects change.
+    /// </summary>
     void OnEnable()
     {
         playerStatController = GetComponent<StatusController>();
         StatusController.OnAnyStatusChanged += CheckStatuses;
     }
 
+    /// <summary>
+    /// Cleans up listeners when player character is disabled.
+    /// </summary>
     void OnDisable()
     {
         StatusController.OnAnyStatusChanged -= CheckStatuses;
     }
 
+    /// <summary>
+    /// Compares previous player status effects to current. If a stack has increased or a new status effect has been applied,
+    /// a debuff or buff SFX will play. The specific sound played depends on the status effect type.
+    /// </summary>
     private void CheckStatuses()
     {
         prevPlayerStatuses.Clear(); // Removes old information
@@ -86,6 +104,10 @@ public class PlayerBuffDebuffAudio : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Plays an audioclip based on the parameterized StatusType.
+    /// </summary>
+    /// <param name="type">The type of status effect to play an SFX for</param>
     private void PlayAccordingSound(StatusType type)
     {
         if (type == StatusType.Dexterity || type == StatusType.Strength) // Positive effects / buffs

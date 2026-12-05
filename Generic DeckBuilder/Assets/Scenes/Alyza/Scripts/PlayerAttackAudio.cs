@@ -1,19 +1,31 @@
-using NUnit.Framework;
-using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.Audio;
 
+/// <summary>
+/// <c>PlayerAttackAudio</c> contains the implementation for playing player attack and card placement SFX.
+/// </summary>
+/// <remarks>
+/// The audiosources of the behavior must be manually places in inspector.
+/// </remarks>
 public class PlayerAttackAudio : MonoBehaviour
 {
+    /// <summary>
+    /// Struct <c>EnemyInfo</c> exists only within this <c>PlayerAttackAudio</c>
+    /// and holds information about each enemy currently in combat for the purpose of
+    /// comparing between previous and current states for each.
+    /// </summary>
     private struct EnemyInfo
     {
         public int health;
         public int maxHealth;
         public int block;
 
+        /// <summary>
+        /// Sets the fields of the <c>EnemyInfo</c> struct.
+        /// </summary>
+        /// <param name="health">The current health of the enemy</param>
+        /// <param name="maxHealth">The maximum health the enemy can have</param>
+        /// <param name="block">The enemy's current block value</param>
         public EnemyInfo(int health, int maxHealth, int block)
         {
             this.health = health;
@@ -29,7 +41,7 @@ public class PlayerAttackAudio : MonoBehaviour
     // References to other scripts
     public BattleManager battleManager;
     public BattleStateManager stateManager;
-    PlayerHand2D hand;
+    public PlayerHand2D hand;
 
     // Lists
     private List<CombatEnemy> enemies = new List<CombatEnemy>();
@@ -41,17 +53,23 @@ public class PlayerAttackAudio : MonoBehaviour
     private int prevCardsInHand;
     private BattleState previousState; 
 
+    /// <summary>
+    /// Gets component references from various places in the game and initializes fields.
+    /// </summary>
     void OnEnable()
     {
         battleManager = UnityEngine.Object.FindAnyObjectByType<BattleManager>();
         stateManager = UnityEngine.Object.FindAnyObjectByType<BattleStateManager>();
         hand = UnityEngine.Object.FindAnyObjectByType<PlayerHand2D>();
-        CombatEnemy.OnEnemyDefeated += RemoveEnemy;
+        //CombatEnemy.OnEnemyDefeated += RemoveEnemy;
 
         cardsInHand = hand.GetCardsInHand().Count;
         previousState = stateManager.GetCurrentState();
     }
 
+    /// <summary>
+    /// Sets up initial enemy list and checks conditions for playing card placement SFX,
+    /// </summary>
     void Update()
     {
         // Sets up newEnemyInfo list when BattleState changes from Setup to PlayerTurn
@@ -81,9 +99,13 @@ public class PlayerAttackAudio : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Compares enemy stats from before and after card placement. If block or health has
+    /// decreased, an attack card has been played and the SFX will sound.
+    /// </summary>
     private void PotentialAttackCardPlayed( )
     {
-        if (stateManager.GetCurrentState() != BattleState.PlayerTurn) return;
+        if (stateManager.GetCurrentState() != BattleState.PlayerTurn) return; // attack card could not have been played
 
         prevEnemyInfo.Clear(); // Clears old info
         // For each enemy, adds associated information to a container from before the card was placed
@@ -126,10 +148,20 @@ public class PlayerAttackAudio : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Plays the audio for card placement when called
+    /// </summary>
     private void CardHasBeenPlayed( )
     {
         if (stateManager.GetCurrentState() != BattleState.PlayerTurn) return;
 
         cardPlacementAudio.Play();
     }
+
+    /*
+    private void RemoveEnemy( CombatEnemy enemy )
+    {
+        
+    }*/
+
 }
