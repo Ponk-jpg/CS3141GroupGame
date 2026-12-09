@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67106dc61712230449e545f131bb89e6, type: 3}
+  m_Name: MultiHit
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  Name: TriBoomerang
+  Description: Deal [D] damage to random enemies 3 times.
+  energyCost: 1
+  artwork: {fileID: 0}
+  Background: {fileID: 2584497790001384318, guid: e4f5e1dad1d48cc4c9df78b614debe96, type: 3}
+  cardID: 0
+  targetType: 0
+  cardEffectsPool:
+  - effectType: 0
+    targetFilter: 2
+    intensityValue: 3
+    repeatCount: 3
+    statusToApply: {fileID: 0}
+    selectionMode: 0
+    cardsToExhaustCount: 0
+    cardToGenerateTemplate: {fileID: 0}
+    targetDestination: 0
+    generationAmount: 0
+    followUpEffectsPool: []
+  isExhaustOnPlay: 0
