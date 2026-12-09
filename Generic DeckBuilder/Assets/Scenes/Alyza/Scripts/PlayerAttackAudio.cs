@@ -105,8 +105,6 @@ public class PlayerAttackAudio : MonoBehaviour
     /// </summary>
     private void PotentialAttackCardPlayed( )
     {
-        if (stateManager.GetCurrentState() != BattleState.PlayerTurn) return; // attack card could not have been played
-
         prevEnemyInfo.Clear(); // Clears old info
         // For each enemy, adds associated information to a container from before the card was placed
         foreach (KeyValuePair<CombatEnemy, EnemyInfo> p in newEnemyInfo)
@@ -126,8 +124,12 @@ public class PlayerAttackAudio : MonoBehaviour
             newEnemyInfo.Add(enemies[i], new EnemyInfo(enemies[i].GetCurrentHealth(), enemies[i].maxHealth, enemies[i].GetCurrentBlock()));
         }
 
+        // After new information obtained, checks whether it is the player's turn
+        if (stateManager.GetCurrentState() != BattleState.PlayerTurn) return; // attack card could not have been played
+
         if (enemies.Count == 0) return; // No enemies present
 
+        // checks for conditions under which the sound would play
         foreach (KeyValuePair<CombatEnemy, EnemyInfo> p in newEnemyInfo)
         {
             if (prevEnemyInfo.ContainsKey(p.Key))

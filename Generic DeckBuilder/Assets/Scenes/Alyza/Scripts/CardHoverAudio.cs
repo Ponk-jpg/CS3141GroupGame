@@ -11,9 +11,18 @@ using UnityEngine.Audio;
 public class CardHoverAudio : MonoBehaviour
 {
     public AudioSource hoverAudio; // The audiosource holding the card hover audioclip
+    public BattleStateManager stateManager;
 
     /// <summary>
-    /// <c>CardIsHoveredOver</c> plays the card hover audioclip when the pointer enters the card prefab
+    /// Gets BattleStateManager reference from outside object.
+    /// </summary>
+    void OnEnable( )
+    {
+        stateManager = UnityEngine.Object.FindAnyObjectByType<BattleStateManager>();
+    }
+
+    /// <summary>
+    /// <c>CardIsHoveredOver</c> plays the card hover audioclip when the pointer enters the card prefab.
     /// </summary>
     public void CardIsHoveredOver( )
     {
@@ -21,7 +30,14 @@ public class CardHoverAudio : MonoBehaviour
         {
             Debug.Log("Attempted to play sound without attached source!");
             return;
+        } else if ( stateManager == null  ) // checks if BattleStateManager was found
+        {
+            Debug.Log("BattleStateManager could not be found in scene!");
+            return;
         }
+
+        // cannot be hovering over a card in hand
+        if ( stateManager.GetCurrentState() != BattleState.PlayerTurn ) return;
 
         hoverAudio.Play( );
     }

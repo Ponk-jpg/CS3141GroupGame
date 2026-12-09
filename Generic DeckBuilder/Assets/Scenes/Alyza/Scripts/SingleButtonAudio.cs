@@ -22,7 +22,7 @@ public class SingleButtonAudio : MonoBehaviour
     /// <summary>
     /// <c>OnDisable</c> cleans up the listener for OnClick.
     /// </summary>
-    private void OnDisable()
+    private void OnDisable( )
     {
         button.onClick.RemoveListener( ButtonClicked );
     }
@@ -33,7 +33,7 @@ public class SingleButtonAudio : MonoBehaviour
     private void ButtonClicked( )
     {
         // Attempt to get around the disabled audiosource bug
-        audioSource.gameObject.SetActive(true);
+        audioSource.gameObject.SetActive( true );
         audioSource.enabled = true;
 
         audioSource.Play( );

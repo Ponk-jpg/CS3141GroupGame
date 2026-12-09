@@ -20,6 +20,7 @@ public class PlayVictoryAudio : MonoBehaviour
         if (audioSource == null) audioSource = GetComponent<AudioSource>( );
         if (battleManager == null) battleManager = GetComponent<BattleManager>( );
         stateManager = battleManager.stateManager;
+        
     }
 
     /// <summary>
@@ -46,4 +47,5 @@ public class PlayVictoryAudio : MonoBehaviour
         canPlay = playerTurn;
         DeckManager.OnPlayerTurnStateChanged -= VictorySoundCanPlay; // Cleans up the listener
     }
+
 }

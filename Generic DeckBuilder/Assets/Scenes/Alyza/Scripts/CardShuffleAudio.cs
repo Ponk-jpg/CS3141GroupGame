@@ -35,6 +35,11 @@ public class CardShuffleAudio : MonoBehaviour
         previousCardCount = currentCardCount;
         currentCardCount = deckManager.GetDrawPile().Count;
 
+        if ( battleStateManager.GetCurrentState( ) != BattleState.PlayerTurn && battleStateManager.GetCurrentState( ) != BattleState.Setup )
+        {
+            return;
+        }
+
         // Compares current count to previous
         if ( previousCardCount < currentCardCount )
         {
