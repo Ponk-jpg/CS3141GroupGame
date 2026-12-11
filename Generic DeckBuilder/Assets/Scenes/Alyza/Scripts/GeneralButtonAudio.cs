@@ -16,6 +16,7 @@ public class GeneralButtonAudio : MonoBehaviour
     public Button button3;
     public Button button4;
     public Button button5;
+    public Button button6;
 
     /// <summary>
     /// <c>Start</c> gets the AudioSource component reference and adds an OnClick listener for each non-null button.
@@ -29,6 +30,7 @@ public class GeneralButtonAudio : MonoBehaviour
         if (button3 != null)  button3.onClick.AddListener(ButtonClicked);
         if (button4 != null)  button4.onClick.AddListener(ButtonClicked);
         if (button5 != null)  button5.onClick.AddListener(ButtonClicked);
+        if (button6 != null) button6.onClick.AddListener(ButtonClicked);
     }
 
     /// <summary>
@@ -41,6 +43,7 @@ public class GeneralButtonAudio : MonoBehaviour
         if (button3 != null) button3.onClick.RemoveListener(ButtonClicked);
         if (button4 != null) button4.onClick.RemoveListener(ButtonClicked);
         if (button5 != null) button5.onClick.RemoveListener(ButtonClicked);
+        if (button6 != null) button6.onClick.RemoveListener(ButtonClicked);
     }
 
     /// <summary>

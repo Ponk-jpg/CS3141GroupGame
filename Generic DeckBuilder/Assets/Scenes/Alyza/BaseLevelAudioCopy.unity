@@ -3640,52 +3640,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &851776910
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 851776912}
-  - component: {fileID: 851776911}
-  m_Layer: 0
-  m_Name: MapActGenerator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &851776911
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 851776910}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f31a9ffb51247a04ea17cf3b74621b4a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MapActGenerator
-  actLength: 15
-  guaranteedRestSiteFloors: 0e000000
---- !u!4 &851776912
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 851776910}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.91098, y: 0.19892, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &880822332
 GameObject:
   m_ObjectHideFlags: 0
@@ -4814,6 +4768,7 @@ MonoBehaviour:
   nameText: {fileID: 0}
   healthSlider: {fileID: 566900391}
   healthText: {fileID: 361701068}
+  gameOverPanel: {fileID: 0}
   blockShieldUIContainer: {fileID: 54302565}
   blockShieldText: {fileID: 2085101826}
 --- !u!114 &1290034620
@@ -5795,6 +5750,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1541635083}
   m_CullTransparentMesh: 1
+--- !u!1 &1561565216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1561565218}
+  - component: {fileID: 1561565217}
+  m_Layer: 0
+  m_Name: MapActGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1561565217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561565216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f31a9ffb51247a04ea17cf3b74621b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapActGenerator
+  actLength: 15
+  guaranteedRestSiteFloors: 0300000006000000090000000c0000000e000000
+--- !u!4 &1561565218
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561565216}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.91098, y: 0.19892, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1606735006
 GameObject:
   m_ObjectHideFlags: 0
@@ -5932,6 +5933,7 @@ MonoBehaviour:
   button3: {fileID: 2035884396}
   button4: {fileID: 997282293}
   button5: {fileID: 53579593}
+  button6: {fileID: 1661835814}
 --- !u!114 &1606735013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6761,6 +6763,7 @@ MonoBehaviour:
   battleManager: {fileID: 880822333}
   stateManager: {fileID: 1421676532}
   hand: {fileID: 0}
+  deckManager: {fileID: 0}
 --- !u!82 &1732765622
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8076,4 +8079,4 @@ SceneRoots:
   - {fileID: 880822334}
   - {fileID: 1368535206}
   - {fileID: 1421676533}
-  - {fileID: 851776912}
+  - {fileID: 1561565218}
