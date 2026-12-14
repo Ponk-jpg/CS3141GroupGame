@@ -1079,7 +1079,6 @@ MonoBehaviour:
   - turnLabel: Slime
     actionsOnThisTurn:
     - {fileID: 11400000, guid: 59481af7885d41242a260290aa749a67, type: 2}
-    - {fileID: 11400000, guid: 7e836ccaf52167648945e1b0cce33992, type: 2}
   intentUI: {fileID: 1367552079881056549}
 --- !u!114 &4426987111509012746
 MonoBehaviour:

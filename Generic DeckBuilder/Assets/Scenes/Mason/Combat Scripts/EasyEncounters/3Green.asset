@@ -18,5 +18,3 @@ MonoBehaviour:
     reservedMinionSlotsForThisEnemy: 0
   - enemyPrefab: {fileID: 7976899863277087231, guid: a7a5dea0770a881439b3d4c88d7473ec, type: 3}
     reservedMinionSlotsForThisEnemy: 0
-  - enemyPrefab: {fileID: 7976899863277087231, guid: 4177a242e4754b149b6307c43c775b37, type: 3}
-    reservedMinionSlotsForThisEnemy: 0

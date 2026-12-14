@@ -9,6 +9,10 @@ public class MapActGenerator : MonoBehaviour
     [Header("Act Scaling Configurations")]
     public int actLength = 15;
 
+    [Header("BackgroundUpdateRef")]
+    public BackgroundChanger BGRef;
+
+
     [Header("Rest Site Fixed Positions")]
     [Tooltip("forces a campfire right before the boss at floor 14.")]
     public List<int> guaranteedRestSiteFloors = new List<int>() { 3, 6, 9, 12, 14 };
@@ -65,7 +69,7 @@ public class MapActGenerator : MonoBehaviour
     {
         currentFloorIndex++;
 
-        // IF THE PLAYER RECENTLY BEAT FLOOR 15:
+        // IF THE PLAYER RECENTLY BEAT FLOOR 10:
         if (currentFloorIndex >= actLength)
         {
             UnityEngine.Debug.Log("[ACT COMPLETE] Boss defeated! Regenerating a fresh, harder layout pool for the next Act!");
@@ -79,29 +83,26 @@ public class MapActGenerator : MonoBehaviour
 
         // Otherwise, proceed to load the next step index normally
         LoadActiveNodeData(currentActLayout[currentFloorIndex]);
+
+
+
     }
 
-    //PACING ALGORITHMS ENGINE ---
+    //ddd
     private NodeType RollRandomNodeType(int floor)
     {
-        // guarentee first floor is always an encounter
-        if (floor == 1) return NodeType.EnemyEncounter;
+        // changed to set every floor to an enemy encounter.
+        return NodeType.EnemyEncounter;
 
-        float roll = UnityEngine.Random.Range(0f, 100f);
-
-        // Weighted distribution: 55% Monsters, 30% Mystery Events, 15% Random campfires
-        if (roll < 55f) return NodeType.EnemyEncounter;
-        if (roll < 85f) return NodeType.CombatEvent;
-        return NodeType.RestSite;
     }
 
     private EncounterDifficulty DetermineEncounterDifficulty(int floor, NodeType type)
     {
         if (type != NodeType.EnemyEncounter) return EncounterDifficulty.Easy;
 
-        // Early floors (2-6) roll from the Easy Pool. Beyond floor 6, fights scale up into the Hard Pool
+        // Early floors (2-4) roll from the Easy Pool. Beyond floor 4, fights scale up into the Hard Pool
         // might change to be the amount of encounters had in the act already.
-        if (floor <= 6) return EncounterDifficulty.Easy;
+        if (floor <= 4) return EncounterDifficulty.Easy;
         return EncounterDifficulty.Hard;
     }
 
@@ -134,10 +135,20 @@ public class MapActGenerator : MonoBehaviour
             case NodeType.RestSite:
                 UnityEngine.Debug.Log("[CAMPFIRE] Loading Rest Stop scene...");
 
-                SceneManager.LoadScene("RestStop", LoadSceneMode.Additive);
+                SceneManager.LoadScene("RestStopCurrent", LoadSceneMode.Additive);
 
                 break;
         }
+
+        if (GetCurrentFloor() == 2 || GetCurrentFloor() == 5 || GetCurrentFloor() == 8 || GetCurrentFloor() == 10)
+        {
+            BGRef.SetToEvening();
+        }
+        else
+        {
+            BGRef.SetToMorning();
+        }
+
     }
 
     private void LogGeneratedActStructure()

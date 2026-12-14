@@ -1077,7 +1077,6 @@ MonoBehaviour:
   - turnLabel: Slime
     actionsOnThisTurn:
     - {fileID: 11400000, guid: d246cf8e93e52cd48891552bfac763fd, type: 2}
-    - {fileID: 11400000, guid: fb8f75ca9dc88a041af312de957a81b4, type: 2}
   - turnLabel: Debuff
     actionsOnThisTurn:
     - {fileID: 11400000, guid: e440857e96eb99246aafda66cdfdea5e, type: 2}
@@ -1088,7 +1087,6 @@ MonoBehaviour:
   - turnLabel: Sliime
     actionsOnThisTurn:
     - {fileID: 11400000, guid: d246cf8e93e52cd48891552bfac763fd, type: 2}
-    - {fileID: 11400000, guid: fb8f75ca9dc88a041af312de957a81b4, type: 2}
   intentUI: {fileID: 1367552079881056549}
 --- !u!114 &4426987111509012746
 MonoBehaviour:

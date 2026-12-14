@@ -968,7 +968,7 @@ MonoBehaviour:
   combatantName: test
   maxHealth: 50
   enemyConfigurationData: {fileID: 11400000, guid: 4b1281f0f7661b24c8d4939e3075d3d4, type: 2}
-  visualSpriteRenderer: {fileID: 7871408700228849781}
+  visualSpriteRenderer: {fileID: 0}
   nameText: {fileID: 9192662073100185561}
   healthSlider: {fileID: 4888221225705889121}
   healthText: {fileID: 3029365870385159337}

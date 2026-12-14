@@ -27,4 +27,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5bb5298644a2dc948931b2f006a9b038, type: 2}
   - {fileID: 11400000, guid: 3472d35f38de34f43aef6a327dfd7666, type: 2}
   - {fileID: 11400000, guid: c7d115ebdbca8514daee7918db9c089d, type: 2}
-  bossPool: []
+  bossPool:
+  - {fileID: 11400000, guid: c75b1df38b53fd84487a680d2d49ae0f, type: 2}

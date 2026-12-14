@@ -17,5 +17,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Kayla/Kayla_RestStops/RestStop.unity
     guid: 6411ef50f65aab64d8050d984d9296dd
+  - enabled: 0
+    path: Assets/Scenes/Alyza/MainMenuAudioCopy_Testing.unity
+    guid: 6d0c6816ee8976640a2163caaca9d2e0
+  - enabled: 1
+    path: Assets/Scenes/Alyza/RestStopCurrent.unity
+    guid: 46f783e6b5a2a504e82ceeee8ae7b4f7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

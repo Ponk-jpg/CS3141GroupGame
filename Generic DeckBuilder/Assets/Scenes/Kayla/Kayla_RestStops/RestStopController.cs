@@ -86,7 +86,7 @@ public class RestStopController : MonoBehaviour
         }
 
         AsyncOperation unloadOperation =
-            SceneManager.UnloadSceneAsync("RestStop");
+            SceneManager.UnloadSceneAsync("RestStopCurrent");
 
         if (unloadOperation == null)
         {

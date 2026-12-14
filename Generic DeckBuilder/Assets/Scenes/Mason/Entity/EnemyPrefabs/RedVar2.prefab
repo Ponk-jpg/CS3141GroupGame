@@ -1076,14 +1076,12 @@ MonoBehaviour:
   - turnLabel: Slime
     actionsOnThisTurn:
     - {fileID: 11400000, guid: e68cc2b8f8304a642984fc70af09f123, type: 2}
-    - {fileID: 11400000, guid: 4f4c1aa919628c24c9515ec52c0e8c7d, type: 2}
   - turnLabel: Buff
     actionsOnThisTurn:
     - {fileID: 11400000, guid: b9571608ea17b0e4b9bfad691fbe1984, type: 2}
   - turnLabel: Slime
     actionsOnThisTurn:
     - {fileID: 11400000, guid: 4f4c1aa919628c24c9515ec52c0e8c7d, type: 2}
-    - {fileID: 11400000, guid: e68cc2b8f8304a642984fc70af09f123, type: 2}
   intentUI: {fileID: 1367552079881056549}
 --- !u!114 &4426987111509012746
 MonoBehaviour:

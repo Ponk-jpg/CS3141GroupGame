@@ -1073,14 +1073,12 @@ MonoBehaviour:
   - turnLabel: Slime
     actionsOnThisTurn:
     - {fileID: 11400000, guid: 4f4c1aa919628c24c9515ec52c0e8c7d, type: 2}
-    - {fileID: 11400000, guid: e68cc2b8f8304a642984fc70af09f123, type: 2}
   - turnLabel: Attack
     actionsOnThisTurn:
     - {fileID: 11400000, guid: a39d1113426b447488b32c460e5fbc04, type: 2}
   - turnLabel: Slime
     actionsOnThisTurn:
     - {fileID: 11400000, guid: e68cc2b8f8304a642984fc70af09f123, type: 2}
-    - {fileID: 11400000, guid: 4f4c1aa919628c24c9515ec52c0e8c7d, type: 2}
   - turnLabel: LightAtk
     actionsOnThisTurn:
     - {fileID: 11400000, guid: 83331d4314d346f4082c5c39e4e4a092, type: 2}

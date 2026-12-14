@@ -260,6 +260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardHoverAudio
   hoverAudio: {fileID: 9121714270789452204}
+  stateManager: {fileID: 0}
 --- !u!1 &3268321367455623349
 GameObject:
   m_ObjectHideFlags: 0
@@ -402,8 +403,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Cost
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 84e3d65c109780947af880082009f51f, type: 2}
-  m_sharedMaterial: {fileID: -4865551589384912731, guid: 84e3d65c109780947af880082009f51f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 219f9b86768f25c43a75c6c4bdd69e57, type: 2}
+  m_sharedMaterial: {fileID: -6832968363759851816, guid: 219f9b86768f25c43a75c6c4bdd69e57, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -541,8 +542,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 84e3d65c109780947af880082009f51f, type: 2}
-  m_sharedMaterial: {fileID: -4865551589384912731, guid: 84e3d65c109780947af880082009f51f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 219f9b86768f25c43a75c6c4bdd69e57, type: 2}
+  m_sharedMaterial: {fileID: -6832968363759851816, guid: 219f9b86768f25c43a75c6c4bdd69e57, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -680,8 +681,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 84e3d65c109780947af880082009f51f, type: 2}
-  m_sharedMaterial: {fileID: -4865551589384912731, guid: 84e3d65c109780947af880082009f51f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 219f9b86768f25c43a75c6c4bdd69e57, type: 2}
+  m_sharedMaterial: {fileID: -6832968363759851816, guid: 219f9b86768f25c43a75c6c4bdd69e57, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

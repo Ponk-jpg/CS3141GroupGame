@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: TestCharacterData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
   characterClassName: Bob
-  maxHealth: 80
+  maxHealth: 40
   startingBlock: 0
