@@ -2,54 +2,55 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+/// <summary>
+/// <c>GeneralButtonAudio</c> plays the clicking sound for various attached buttons.
+/// </summary>
+/// <remarks>Buttons in the monobehavior must be manually placed in inspector.</remarks>
 public class GeneralButtonAudio : MonoBehaviour
 {
-    // Fields
-    public AudioSource audioSource;
-    public AudioClip buttonPress;
+    public AudioSource audioSource; // The audiosource with the button click audioclip
 
-    public Button drawPile;
-    public Button discardPile;
-    public Button exhaustPile;
-    public Button fullDeck;
-    public Button endTurn;
+    // References for up to 5 buttons
+    public Button button1;
+    public Button button2;
+    public Button button3;
+    public Button button4;
+    public Button button5;
+    public Button button6;
 
-
-
-    // Methods
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    /// <summary>
+    /// <c>Start</c> gets the AudioSource component reference and adds an OnClick listener for each non-null button.
+    /// </summary>
+    void OnEnable()
     {
         audioSource = GetComponent<AudioSource>( );
 
-        drawPile.onClick.AddListener(ButtonClicked);
-        discardPile.onClick.AddListener(ButtonClicked);
-        exhaustPile.onClick.AddListener(ButtonClicked);
-        fullDeck.onClick.AddListener(ButtonClicked);
-        endTurn.onClick.AddListener(ButtonClicked);
-
-        
-        
+        if (button1 != null) button1.onClick.AddListener(ButtonClicked);
+        if (button2 != null)  button2.onClick.AddListener(ButtonClicked);
+        if (button3 != null)  button3.onClick.AddListener(ButtonClicked);
+        if (button4 != null)  button4.onClick.AddListener(ButtonClicked);
+        if (button5 != null)  button5.onClick.AddListener(ButtonClicked);
+        if (button6 != null) button6.onClick.AddListener(ButtonClicked);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    /// <summary>
+    /// <c>OnDisable</c> cleans up all listeners when the monobehavior is disabled.
+    /// </summary>
     private void OnDisable( )
     {
-        drawPile.onClick.RemoveListener( ButtonClicked );
-        discardPile.onClick.RemoveListener( ButtonClicked );
-        exhaustPile.onClick.RemoveListener( ButtonClicked );
-        fullDeck.onClick.RemoveListener( ButtonClicked );
-        endTurn.onClick.RemoveListener( ButtonClicked );
+        if (button1 != null) button1.onClick.RemoveListener(ButtonClicked);
+        if (button2 != null) button2.onClick.RemoveListener(ButtonClicked);
+        if (button3 != null) button3.onClick.RemoveListener(ButtonClicked);
+        if (button4 != null) button4.onClick.RemoveListener(ButtonClicked);
+        if (button5 != null) button5.onClick.RemoveListener(ButtonClicked);
+        if (button6 != null) button6.onClick.RemoveListener(ButtonClicked);
     }
 
+    /// <summary>
+    /// <c>ButtonClicked</c> plays the audiosource of the class.
+    /// </summary>
     private void ButtonClicked( )
     {
-        audioSource.clip = buttonPress;
         audioSource.Play( );
     }
 }
