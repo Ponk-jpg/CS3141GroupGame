@@ -1,30 +1,79 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class RestStopController : MonoBehaviour
 {
+    public TMP_Text playerHealthText;
+    public TMP_Text healPopupText;
+    private bool hasHealed = false;
 
-    public void HealPlayer()
-{
-    // Find the player's stats
-    PlayerStats player =
-        UnityEngine.Object.FindAnyObjectByType<PlayerStats>();
+    private PlayerStats player;
 
-    if (player == null)
+    private void Start()
     {
-        UnityEngine.Debug.LogError(
-            "[REST STOP] Could not find PlayerStats!"
-        );
-        return;
+        // Find the player's stats
+        player = UnityEngine.Object.FindAnyObjectByType<PlayerStats>();
+
+        // Display the player's current health
+        UpdateHealthDisplay();
+
+        healPopupText.gameObject.SetActive(false);
     }
 
-    // Restore 20 health
-    player.Heal(20);
-}
+    public void UpdateHealthDisplay()
+    {
+        if (player == null)
+        {
+            player = UnityEngine.Object.FindAnyObjectByType<PlayerStats>();
+        }
+
+        if (player == null || playerHealthText == null)
+        {
+            UnityEngine.Debug.LogError(
+                "[REST STOP] Could not find player or health text!"
+            );
+            return;
+        }
+
+        playerHealthText.text =
+            $"{player.GetCurrentHealth()} / {player.maxHealth} HP";
+    }
+
+    public void HealPlayer()
+    {
+        if (hasHealed)
+        {
+            healPopupText.gameObject.SetActive(true);
+            return;
+        }
+
+        if (player == null)
+        {
+            player = UnityEngine.Object.FindAnyObjectByType<PlayerStats>();
+        }
+
+        if (player == null)
+        {
+            UnityEngine.Debug.LogError(
+                "[REST STOP] Could not find PlayerStats!"
+            );
+            return;
+        }
+
+        // Restore 20 health
+        player.Heal(20);
+
+        // Update the health display
+        UpdateHealthDisplay();
+
+        // Prevent healing again
+        hasHealed = true;
+    }
 
     public void ContinueFromRestStop()
     {
-        // Find the existing map progression system
         MapActGenerator mapEngine =
             UnityEngine.Object.FindAnyObjectByType<MapActGenerator>();
 
@@ -36,7 +85,6 @@ public class RestStopController : MonoBehaviour
             return;
         }
 
-        // Close the Rest Stop scene
         AsyncOperation unloadOperation =
             SceneManager.UnloadSceneAsync("RestStop");
 
@@ -48,7 +96,6 @@ public class RestStopController : MonoBehaviour
             return;
         }
 
-        // Advance the map after the Rest Stop closes
         unloadOperation.completed += operation =>
         {
             mapEngine.AdvanceToNextFloor();
@@ -59,5 +106,4 @@ public class RestStopController : MonoBehaviour
     {
         SceneManager.LoadScene("MainMenu");
     }
-
 }
